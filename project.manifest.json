@@ -1,0 +1,142 @@
+{
+  "project_name": "Rota Go Live LG",
+  "project_id": "rota-go-live-lg",
+  "objective": "Cronograma vivo e compartilhado em tempo real da implantação da plataforma LG na Cereal Ouro, com status, responsáveis, dependências, comentários e histórico auditável.",
+  "types": [
+    "web-app"
+  ],
+  "problem": "O cronograma vive em duas planilhas Excel divergentes (versão LG com datas oficiais e versão Cereal Ouro com IDs e dependências), sem interatividade, sem histórico e sem visão única para a gestão.",
+  "users": [
+    "Gestão da Cereal Ouro (leitura)",
+    "Coordenação do projeto na Cereal Ouro (edição)",
+    "Gerente de projeto e consultores LG (edição)",
+    "Departamentos da Cereal Ouro: RH, TI, Financeiro, Contábil"
+  ],
+  "scope_in": [
+    "Importação das duas planilhas em base única no Supabase",
+    "Visões Pulso, Linha do tempo (Gantt com dependências), Quadro por status, Lista e Responsáveis",
+    "Edição de status, datas, %, responsável e observação",
+    "Comentários por atividade",
+    "Histórico automático de alterações",
+    "Tempo real e presença",
+    "Leitura sem login, edição por código de equipe",
+    "Publicação no GitHub Pages"
+  ],
+  "scope_out": [
+    "Login individual e perfis de acesso",
+    "Envio automático do e-mail semanal (fica com o agente do prompt mestre)",
+    "Sincronização de volta para o Excel"
+  ],
+  "requirements": {
+    "functional": [
+      "Ver todas as atividades com status calculado de atraso",
+      "Alterar status entre Não iniciado, Em andamento, Atrasado, Concluído e Não se aplica",
+      "Delegar responsável: LG e consultor, ou Cereal Ouro e departamento",
+      "Comentar atividades",
+      "Ver cadeias de dependência e gargalos",
+      "Filtrar por aplicação, organização, responsável e status"
+    ],
+    "non_functional": [
+      "Leitura pública sem autenticação",
+      "Escrita somente via funções do banco que validam o código de edição",
+      "Toda alteração auditada com autor e data",
+      "Atualização em tempo real abaixo de 2 segundos",
+      "Responsivo de 375 a 1920 px",
+      "WCAG AA de contraste"
+    ]
+  },
+  "rules": [
+    "Atrasada: status diferente de Concluído e Não se aplica com término anterior a hoje",
+    "Datas oficiais vêm da versão LG",
+    "IDs e dependências vêm da versão Cereal Ouro",
+    "Sem CPF ou dado pessoal sensível nas observações",
+    "Identidade visual Rogério Rocha DS v1.3"
+  ],
+  "stack": {
+    "languages": [
+      "TypeScript",
+      "SQL",
+      "Python"
+    ],
+    "frameworks": [
+      "React 19",
+      "Vite"
+    ],
+    "libraries": [
+      "@supabase/supabase-js",
+      "lucide-react",
+      "openpyxl"
+    ],
+    "data": [
+      "Supabase Postgres",
+      "Supabase Realtime"
+    ],
+    "deploy": [
+      "GitHub Pages via GitHub Actions"
+    ]
+  },
+  "integrations": [
+    {
+      "name": "Supabase",
+      "purpose": "Banco, RLS, RPC e Realtime",
+      "env_vars": [
+        "VITE_SUPABASE_URL",
+        "VITE_SUPABASE_ANON_KEY"
+      ]
+    }
+  ],
+  "features": {
+    "database": true,
+    "api": true,
+    "ui": true
+  },
+  "scaffold_python": false,
+  "data_sensitivity": "Interno não sigiloso. Nomes de consultores e departamentos. Observações passam por máscara de CPF na importação.",
+  "success_metrics": [
+    "Gestão consulta o link em vez da planilha",
+    "Status atualizados semanalmente por LG e Cereal Ouro",
+    "Zero divergência entre visão LG e visão Cereal Ouro"
+  ],
+  "company": "Cereal Ouro",
+  "destination": {
+    "kind": "git",
+    "path": "D:/PROJETOS/PORTFÓLIO/70. Rota Go Live LG"
+  },
+  "package": "rota_go_live_lg",
+  "version": "0.1.0",
+  "owner": "ROGERIOADM2011",
+  "domain": "software",
+  "genesis_version": "1.1.0",
+  "created_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "docs": [
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CHANGELOG.md",
+    "docs/BRIEFING.md",
+    "docs/PRD.md",
+    "docs/ARCHITECTURE.md",
+    "docs/SECURITY.md",
+    "docs/CODE_STYLE.md",
+    "docs/adr/README.md",
+    "docs/adr/0001-registrar-decisoes-de-arquitetura.md",
+    "docs/adr/0002-stack-e-metodologia.md",
+    "docs/DATABASE.md",
+    "docs/API.md",
+    "docs/DESIGN_SYSTEM.md"
+  ],
+  "dependencies_snapshot": {
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}
