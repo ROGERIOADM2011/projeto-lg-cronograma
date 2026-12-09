@@ -14,6 +14,10 @@ Seções: Adicionado, Alterado, Atualizado, Corrigido, Removido, Segurança, Doc
 
 - Arquitetura: Auditoria de toda alteração por trigger no banco (ADR 0005)
 
+### Documentação
+
+- Publicado em produção: GitHub Pages com Supabase ao vivo (projeto reaproveitado em us-west-2)
+
 ## [0.2.0] - 2026-12-09
 
 ### Adicionado

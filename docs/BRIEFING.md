@@ -107,20 +107,24 @@ Funciona (validado no navegador em 375, 768 e 1440 px, temas escuro e claro):
 - Visões Pulso, Linha do tempo, Quadro, Lista e Responsáveis, filtros na URL, busca Ctrl+K.
 - Detalhe com edição, dependências, comentários e histórico; modo edição local testado.
 - Co-marca Cereal Ouro no cabeçalho e rodapé; nome Projeto LG · Cronograma.
-- Schema Supabase testado em Postgres embarcado; workflow do GitHub Pages pronto.
 - Build sem erros (cerca de 101 kB gzip de JS). Lint sem erros, com avisos de estilo de hooks.
 
+Em produção (09/12/2026):
+- Link: https://rogerioadm2011.github.io/projeto-lg-cronograma/ (repositório público `ROGERIOADM2011/projeto-lg-cronograma`, deploy pelo GitHub Actions a cada push na `main`).
+- Supabase: projeto reaproveitado "ROGERIOADM2011's Project" (ref `ahzmgjucbjklrmdzmond`, us-west-2), que estava vazio. O plano gratuito permite só 2 projetos ativos e o outro é o Mapa Estratégico CO 2027.
+- Schema e seed aplicados: 122 atividades e 29 dependências conferidas pela API. Escrita direta como anon negada (42501) e RPC recusando código inválido.
+- Secrets VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY cadastrados; o app abre "Ao vivo".
+
 Pendente com o responsável:
-- Criar o projeto Supabase, rodar schema e seed, definir o código de edição.
-- Criar o repositório GitHub, secrets e Pages (commit e push só com confirmação explícita).
+- Definir o código de edição: `select private.definir_codigo('CODIGO');` no SQL Editor. Até isso, ninguém consegue editar.
 - Validar o ID 105 (aparece como LG, Fabian, na versão Cereal Ouro).
 
 ## 9. Próximos passos
 
-1. Criar projeto Supabase e aplicar `0001_schema.sql`, `seed.sql` e `private.definir_codigo`.
-2. Criar repositório, cadastrar secrets VITE_*, ativar Pages e publicar.
-3. Teste de ponta a ponta com dois navegadores (tempo real, presença, histórico).
-4. Divulgar o link para gestão, LG e departamentos; congelar as planilhas.
+1. Definir o código de edição e repassar só para coordenação Cereal Ouro e equipe LG.
+2. Teste de ponta a ponta com dois navegadores (tempo real, presença, histórico).
+3. Divulgar o link para gestão, LG e departamentos; congelar as planilhas.
+4. Se a latência pesar, migrar para um projeto em sa-east-1 (schema e seed já são reaplicáveis).
 5. Resolver avisos de lint de hooks e considerar exportação PDF do Pulso para o reporte semanal.
 
 ## 10. Mapa da documentação
@@ -148,3 +152,4 @@ Resumo cronológico das mudanças relevantes. Detalhe completo em CHANGELOG.md, 
 | 2026-12-09 | 0.2.0 | feat | Cronograma vivo completo: 5 visões, edição por código, tempo real, co-marca Cereal Ouro e deploy no GitHub Pages | 0003 |
 | 2026-12-09 | 0.2.0 | security | Escrita protegida por código de edição da equipe, sem login individual | 0004 |
 | 2026-12-09 | 0.2.0 | arch | Auditoria de toda alteração por trigger no banco | 0005 |
+| 2026-12-09 | 0.2.0 | docs | Publicado em produção: GitHub Pages com Supabase ao vivo (projeto reaproveitado em us-west-2) | - |
