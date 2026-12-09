@@ -1,4 +1,4 @@
-# SECURITY, Rota Go Live LG
+# SECURITY, Projeto LG · Cronograma
 
 Regras de segurança do projeto. Todo desenvolvedor e todo agente de IA deve seguir este arquivo.
 Documentar aqui não substitui implementar a segurança no código.
@@ -9,11 +9,14 @@ Interno não sigiloso. Nomes de consultores e departamentos. Observações passa
 
 ## 2. Autenticação e autorização
 
-<!-- genesis:fill Provedor de identidade real do projeto, ou "não se aplica" com justificativa. -->
+Provedor de identidade: não se aplica. Decisão do responsável: o dado não é sensível e o acesso precisa ser sem login (ADR 0004).
 
-- Rotas, ferramentas e ações protegidas verificam identidade no servidor.
-- Nunca confiar em id de usuário ou papel enviado somente pelo cliente.
-- Verificar permissão antes de ler ou alterar dado protegido.
+- Leitura: pública para quem tiver o link, via RLS `leitura_publica` (somente select para anon).
+- Escrita: anon não tem insert, update ou delete em nenhuma tabela. Toda escrita passa por RPC `SECURITY DEFINER` que valida o código de edição da equipe contra hash bcrypt em `private.config`.
+- O nome do autor é declarado pelo usuário e serve para assinatura e histórico, não como prova de identidade. Risco aceito e documentado.
+- Bloqueio de força bruta: 25 falhas em 10 minutos.
+- Troca do código: `select private.definir_codigo('NOVO');` no SQL Editor, efeito imediato.
+- O código nunca é versionado, nunca vai em URL e fica só na sessão do navegador de quem editou.
 
 ## 3. Segredos e variáveis de ambiente
 
@@ -27,6 +30,8 @@ Variáveis deste projeto:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
 - `LOG_LEVEL`
+
+A anon key é pública por desenho (vai no bundle do navegador). A proteção está no RLS e nas RPCs. A service role key nunca entra neste projeto. No GitHub, as duas VITE_* ficam em Actions secrets.
 
 ## 4. Validação de entrada
 

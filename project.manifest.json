@@ -1,5 +1,5 @@
 {
-  "project_name": "Rota Go Live LG",
+  "project_name": "Projeto LG · Cronograma",
   "project_id": "rota-go-live-lg",
   "objective": "Cronograma vivo e compartilhado em tempo real da implantação da plataforma LG na Cereal Ouro, com status, responsáveis, dependências, comentários e histórico auditável.",
   "types": [
@@ -100,10 +100,10 @@
   "company": "Cereal Ouro",
   "destination": {
     "kind": "git",
-    "path": "D:/PROJETOS/PORTFÓLIO/70. Rota Go Live LG"
+    "path": "D:/PROJETOS/PORTFÓLIO/70. Projeto LG · Cronograma"
   },
   "package": "rota_go_live_lg",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "owner": "ROGERIOADM2011",
   "domain": "software",
   "genesis_version": "1.1.0",

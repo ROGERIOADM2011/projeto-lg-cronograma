@@ -1,4 +1,4 @@
-# PRD, Rota Go Live LG
+# PRD, Projeto LG · Cronograma
 
 Documento de requisitos do produto. Define o que será construído e como saberemos que deu certo.
 Não descreve como implementar, isso fica em ARCHITECTURE.md.
@@ -65,7 +65,13 @@ O cronograma vive em duas planilhas Excel divergentes (versão LG com datas ofic
 
 ## 8. Critérios de aceite
 
-<!-- genesis:fill Para cada requisito funcional crítico, um critério verificável no formato Dado, Quando, Então. -->
+- **Atraso calculado.** Dado uma atividade Em andamento com término 05/12, quando hoje é 09/12, então ela aparece como Atrasada em todas as visões e conta no KPI Atrasadas.
+- **Alterar status.** Dado o modo edição ativo, quando mudo o status para Concluído, então o percentual vai a 100%, a mudança aparece em outro navegador aberto em até 2 segundos e o histórico registra autor, valor anterior e novo.
+- **Delegar.** Dado uma atividade, quando escolho Cereal Ouro e departamento RH, então ela passa a aparecer no cartão RH da visão Responsáveis.
+- **Comentar.** Dado o modo edição ativo, quando envio um comentário, então ele aparece no detalhe com meu nome e data.
+- **Dependências.** Dado a atividade 93, quando abro a Linha do tempo com "Todas as ligações" ou passo o mouse nela, então predecessoras e sucessoras ficam destacadas e as setas aparecem.
+- **Sem código, sem escrita.** Dado alguém sem o código, quando tenta editar, então o banco recusa e nada muda.
+- **Link compartilhável.** Dado filtros aplicados e uma atividade aberta, quando copio a URL e abro em outro navegador, então vejo a mesma visão filtrada e o mesmo detalhe.
 
 ## 9. Métricas de sucesso
 
@@ -75,7 +81,21 @@ O cronograma vive em duas planilhas Excel divergentes (versão LG com datas ofic
 
 ## 10. Premissas, riscos e dependências
 
-<!-- genesis:fill Premissas assumidas, riscos com impacto e mitigação, dependências de outras equipes ou sistemas. -->
+Premissas:
+- Datas oficiais são as da versão LG; IDs, dependências e delegação, da versão Cereal Ouro.
+- O código de edição é compartilhado só com coordenação Cereal Ouro e equipe LG.
+- Após a carga inicial, o app passa a ser a fonte da verdade; as planilhas deixam de ser editadas.
+
+Riscos:
+| Risco | Impacto | Mitigação |
+|-------|---------|-----------|
+| Código de edição vaza | Alterações indevidas | Histórico mostra quem e o quê; trocar o código com `private.definir_codigo` |
+| Nome de autor falso | Auditoria menos confiável | Risco aceito (sem login por decisão); código restrito à equipe |
+| Projeto Supabase free pausado por inatividade | Link fora do ar | Uso semanal mantém ativo; reativar no painel |
+| Planilhas continuarem sendo editadas em paralelo | Divergência | Comunicar o link como fonte única |
+| ID 105 com organização divergente entre as versões | Delegação errada | Validar com Rogério Rocha e corrigir no app |
+
+Dependências: projeto Supabase criado pelo responsável; repositório GitHub com Pages ativo.
 
 ## 11. Dados sensíveis e conformidade
 

@@ -37,8 +37,14 @@ Metodologia adotada:
 
 ## Alternativas consideradas
 
-<!-- genesis:fill Alternativas avaliadas e por que foram descartadas (custo, maturidade, aderência ao stack do time, lock-in). -->
+- **Manter Excel no SharePoint/OneDrive**: já existia, mas sem status calculado, sem dependências visuais, sem histórico por campo e com duas versões divergentes.
+- **Microsoft Lists ou Planner**: exigem login Microsoft para todos, inclusive LG, e não têm Gantt com dependências.
+- **ClickUp, Monday, Asana**: custo por usuário, login obrigatório e identidade visual genérica.
+- **Next.js com backend próprio (Vercel)**: mais peças para manter sem ganho real; o Supabase já entrega API, RLS e tempo real.
+- **Firebase**: tempo real equivalente, mas regras de segurança menos expressivas que RLS + RPC em SQL e sem SQL para análise.
 
 ## Consequências
 
-<!-- genesis:fill Ganhos, custos e riscos assumidos com esta escolha. -->
+Ganhos: custo zero (free tiers), tempo real nativo, segurança no banco, um link sem login, identidade visual própria, código pequeno (cerca de 100 kB gzip).
+Custos: dependência do Supabase (mitigada: Postgres padrão, migração exportável), projeto free pausa após inatividade longa.
+Riscos: autoria declarada sem login (ver ADR 0004).

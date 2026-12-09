@@ -1,12 +1,12 @@
 <!-- genesis:managed Arquivo gerado pelo project-genesis. O deploy_claude_md.py do context mesh preserva arquivos com este marcador. -->
-# CLAUDE.md, Rota Go Live LG
+# CLAUDE.md, Projeto LG · Cronograma
 
 @AGENTS.md
 @docs/BRIEFING.md
 
 ## Contexto no mesh
 
-Projeto: Rota Go Live LG
+Projeto: Projeto LG · Cronograma
 ID no registry: rota-go-live-lg
 Domínio: software
 Empresa: Cereal Ouro

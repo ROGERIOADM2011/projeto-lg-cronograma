@@ -1,0 +1,152 @@
+/* Projeto LG · Cronograma · tokens
+   Base: Rogério Rocha DS v1.3 (RR-ID-001). Tema Escuro como padrão de painel,
+   tema Branca para uso diurno, impressão e apresentação.
+   Laranja reservado a um único foco por tela: o "agora" (ponteiro e linha de hoje). */
+
+:root,
+[data-theme='escuro'] {
+  --rr-azul: #1b3a5c;
+  --rr-laranja: #e8672a;
+  --rr-papel: #f5f0eb;
+  --rr-azul-noite: #12283f;
+  --rr-azul-horizonte: #26507c;
+  --rr-tinta: #070f1c;
+  --rr-tinta-painel: #0c1626;
+  --rr-linha-tinta: #1e3048;
+  --rr-nevoa: #9fb0c6;
+  --rr-nevoa-densa: #7286a0;
+  --rr-azul-sinal: #6ab4ff;
+
+  --bg: var(--rr-tinta);
+  --bg-grid: rgba(159, 176, 198, 0.045);
+  --bg-glow: rgba(38, 80, 124, 0.38);
+  --surface: var(--rr-tinta-painel);
+  --surface-2: #101d31;
+  --surface-3: #142540;
+  --surface-glass: rgba(12, 22, 38, 0.78);
+  --border: var(--rr-linha-tinta);
+  --border-strong: #2a4262;
+  --text: var(--rr-papel);
+  --text-muted: var(--rr-nevoa);
+  --text-faint: var(--rr-nevoa-densa);
+  --accent: var(--rr-laranja);
+  --accent-text: #ef956a;
+  --accent-soft: rgba(232, 103, 42, 0.14);
+  --focus: var(--rr-laranja);
+  --primary-bg: var(--rr-papel);
+  --primary-fg: var(--rr-tinta);
+  --primary-hover: #ffffff;
+  --sinal: var(--rr-azul-sinal);
+  --sinal-soft: rgba(106, 180, 255, 0.14);
+
+  --st-concluida: #16c45a;
+  --st-concluida-soft: rgba(22, 196, 90, 0.14);
+  --st-andamento: #6ab4ff;
+  --st-andamento-soft: rgba(106, 180, 255, 0.14);
+  --st-atrasada: #ff7a6e;
+  --st-atrasada-soft: rgba(255, 122, 110, 0.14);
+  --st-nao-iniciada: #7286a0;
+  --st-nao-iniciada-soft: rgba(114, 134, 160, 0.16);
+  --st-na: #3a5272;
+  --st-na-soft: rgba(58, 82, 114, 0.18);
+  --atencao: #ffc233;
+  --atencao-soft: rgba(255, 194, 51, 0.14);
+
+  --org-lg: #6ab4ff;
+  --org-co: #e8c27a;
+
+  --shadow-float: 0 24px 64px -24px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --scrim: rgba(3, 8, 16, 0.6);
+  color-scheme: dark;
+}
+
+[data-theme='branca'] {
+  --bg: #ffffff;
+  --bg-grid: rgba(27, 58, 92, 0.045);
+  --bg-glow: rgba(233, 238, 242, 0.9);
+  --surface: #ffffff;
+  --surface-2: #f5f0eb;
+  --surface-3: #e9eef2;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --border: #e3dcd4;
+  --border-strong: #c9c0b5;
+  --text: #1b3a5c;
+  --text-muted: #3d5f80;
+  --text-faint: #5a7491;
+  --accent: #e8672a;
+  --accent-text: #b04716;
+  --accent-soft: #fdf3ee;
+  --focus: #e8672a;
+  --primary-bg: #1b3a5c;
+  --primary-fg: #f5f0eb;
+  --primary-hover: #26507c;
+  --sinal: #26507c;
+  --sinal-soft: #e9eef2;
+
+  --st-concluida: #0f7a3c;
+  --st-concluida-soft: #e7f7ee;
+  --st-andamento: #26507c;
+  --st-andamento-soft: #e9eef2;
+  --st-atrasada: #b3261e;
+  --st-atrasada-soft: #fbe9e8;
+  --st-nao-iniciada: #5a7491;
+  --st-nao-iniciada-soft: #f1f3f6;
+  --st-na: #a59a8e;
+  --st-na-soft: #f5f0eb;
+  --atencao: #8a5a00;
+  --atencao-soft: #fff6de;
+
+  --org-lg: #26507c;
+  --org-co: #9a6a12;
+
+  --shadow-float: 0 24px 60px -28px rgba(18, 40, 63, 0.35), 0 2px 10px rgba(18, 40, 63, 0.08);
+  --scrim: rgba(18, 40, 63, 0.32);
+  color-scheme: light;
+}
+
+:root {
+  --font-display: 'Lexend', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-md: 18px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 30px;
+  --fs-3xl: 38px;
+  --fs-4xl: 48px;
+  --fs-5xl: 60px;
+  --tracking-eyebrow: 0.16em;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 700ms;
+  --topbar-h: 64px;
+  --z-sticky: 10;
+  --z-topbar: 30;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}

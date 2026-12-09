@@ -1,63 +1,53 @@
-# API, Rota Go Live LG
+# API, Projeto LG · Cronograma
 
-Como frontend, backend, agentes e serviços externos se comunicam.
-Se o projeto usar GraphQL, tRPC, server actions ou filas em vez de REST, documente esse padrão no lugar dos exemplos.
+O app não tem servidor próprio. Leitura usa o PostgREST do Supabase; escrita usa funções RPC do Postgres. Tempo real usa o Supabase Realtime.
 
 ## 1. Configuração base
 
-- Desenvolvimento: <!-- genesis:fill URL local -->
-- Produção: <!-- genesis:fill URL de produção ou "não se aplica" -->
-- Formato: JSON
-- Versionamento: prefixo /api/v1
+- Desenvolvimento: http://localhost:5173 (`npm run dev`), em modo demonstração sem .env ou contra o Supabase com .env.
+- Produção: GitHub Pages, `https://<usuario>.github.io/<repositorio>/`, com Supabase em `VITE_SUPABASE_URL`.
+- Formato: JSON.
 
 ## 2. Autenticação
 
-Endpoints protegidos exigem sessão ou token válido (Authorization: Bearer <token>).
-Credenciais de servidor nunca chegam ao navegador ou ao cliente.
+Não há login. Todas as chamadas usam a anon key (pública por desenho). Leitura é liberada por RLS. Escrita exige `p_codigo` (código de edição da equipe) e `p_autor` (nome que assina) em cada RPC; o banco compara o código com o hash bcrypt de `private.config`.
 
-## 3. Convenções de endpoint
+## 3. Leitura
 
-Substantivos para recursos:
+| Recurso | Chamada | Observação |
+|---------|---------|------------|
+| Atividades | `from('atividades').select('*')` | 122 linhas no seed |
+| Dependências | `from('dependencias').select('*')` | |
+| Comentários | `from('comentarios').select('*')` | |
+| Histórico | `from('historico').select('*').order('criado_em', desc)` | |
 
-```
-GET    /api/v1/<recurso>
-GET    /api/v1/<recurso>/:id
-POST   /api/v1/<recurso>
-PATCH  /api/v1/<recurso>/:id
-DELETE /api/v1/<recurso>/:id
-```
+## 4. Escrita (RPC)
 
-## 4. Endpoints
+| Função | Parâmetros | Efeito | Erros |
+|--------|------------|--------|-------|
+| `verificar_codigo` | p_codigo, p_autor | Valida o código ao entrar no modo edição | código inválido, muitas tentativas |
+| `atualizar_atividade` | p_codigo, p_autor, p_id, p_campos jsonb | Atualiza só os campos permitidos (status, datas, percentual, organização, responsável, observação, título) | código inválido, atividade inexistente, constraint violada |
+| `criar_atividade` | p_codigo, p_autor, p_campos jsonb | Cria atividade e retorna o novo id | código inválido, campos obrigatórios |
+| `definir_dependencias` | p_codigo, p_autor, p_id, p_depende_de int[] | Substitui as predecessoras | ciclo detectado, id inexistente |
+| `comentar` | p_codigo, p_autor, p_id, p_texto | Insere comentário | código inválido, texto vazio ou longo |
 
-<!-- genesis:fill Para cada endpoint real: método, rota, propósito, autenticação, request, response de sucesso e de erro. -->
+Todas são `SECURITY DEFINER` com `search_path` fixo e gravam o autor via `set_config('app.autor')` para o trigger de histórico.
 
-## 5. Formato de resposta
+## 5. Tempo real
 
-Sucesso:
-```json
-{ "success": true, "data": { } }
-```
+- Canal `postgres_changes` em atividades, dependencias, comentarios e historico.
+- Canal de presença: nome, cor e se está editando, para os avatares do cabeçalho.
 
-Erro:
-```json
-{ "success": false, "error": { "code": "INVALID_INPUT", "message": "Mensagem útil sem detalhes internos." } }
-```
+## 6. Regras de erro
 
-## 6. Códigos de status
+- Erros de negócio saem com `errcode P0001` e mensagem curta em português, exibida em toast.
+- Nunca retornar SQL, stack trace ou caminho interno.
 
-200 sucesso, 201 criado, 400 requisição inválida, 401 autenticação necessária, 403 sem permissão, 404 não encontrado, 409 conflito, 429 excesso de requisições, 500 erro inesperado.
+## 7. Rate limiting
 
-## 7. Regras de erro
+25 falhas de código em 10 minutos bloqueiam novas tentativas (tabela `private.tentativas`). Limites gerais da API seguem o plano do Supabase.
 
-- Formato de erro consistente em toda a API.
-- Nunca retornar stack traces, SQL ou caminhos internos.
+## 8. APIs de terceiros
 
-## 8. Rate limiting
-
-Aplicar em autenticação, geração por IA, formulários públicos e buscas custosas.
-
-## 9. APIs de terceiros
-
-- **Supabase**: Banco, RLS, RPC e Realtime Variáveis: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY.
-
-Para cada integração: provedor, propósito, variáveis de ambiente, uso no servidor ou cliente, webhooks e comportamento esperado em falha.
+- **Supabase**: banco, RLS, RPC e Realtime. Variáveis: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY. Uso no cliente. Em falha, o app mostra conexão offline e mantém a última leitura.
+- **Google Fonts**: Lexend, Source Sans 3, JetBrains Mono. Em falha, caem para fontes do sistema.

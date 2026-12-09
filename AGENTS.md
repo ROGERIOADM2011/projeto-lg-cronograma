@@ -1,14 +1,14 @@
-# AGENTS.md, Rota Go Live LG
+# AGENTS.md, Projeto LG · Cronograma
 
 Instruções para qualquer agente de IA de código (Claude Code, Cursor, Codex) que trabalhe neste repositório.
 Estes arquivos são contexto, não mágica: o código gerado ainda precisa de revisão, testes e verificação de segurança.
 
 ## Projeto
 
-- Nome: Rota Go Live LG (rota-go-live-lg)
+- Nome: Projeto LG · Cronograma (rota-go-live-lg)
 - Tipo: Aplicação Web (web-app)
 - Objetivo: Cronograma vivo e compartilhado em tempo real da implantação da plataforma LG na Cereal Ouro, com status, responsáveis, dependências, comentários e histórico auditável.
-- Versão: 0.1.0
+- Versão: 0.2.0
 
 ## Leitura obrigatória antes de qualquer mudança
 
