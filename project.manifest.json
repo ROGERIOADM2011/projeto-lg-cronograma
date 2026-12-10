@@ -103,12 +103,12 @@
     "path": "D:/PROJETOS/PORTFÓLIO/70. Projeto LG · Cronograma"
   },
   "package": "rota_go_live_lg",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "owner": "ROGERIOADM2011",
   "domain": "software",
   "genesis_version": "1.1.0",
   "created_at": "2026-12-09",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "docs": [
     "README.md",
     "AGENTS.md",

@@ -9,6 +9,7 @@ Cronograma vivo da implantação da plataforma LG (Folha e Ponto) na Cereal Ouro
 - **Quadro**: kanban por status (Não iniciado, Em andamento, Atrasado, Concluído).
 - **Lista**: tabela ordenável, nova atividade e exportação CSV.
 - **Responsáveis**: LG por consultor e Cereal Ouro por departamento.
+- **Report**: e-mail semanal de atrasadas pronto para o Outlook (assunto, resumo, gargalo, movimentação desde a edição anterior e tabela), com conferência dos números e verificações internas.
 - **Detalhe da atividade**: status, datas, percentual, delegação, dependências, comentários e histórico de auditoria.
 - Filtros, busca e atividade aberta ficam na URL: qualquer visão filtrada vira um link compartilhável. `Ctrl+K` abre a busca rápida.
 - Tema escuro (padrão) e claro, responsivo de 375 px a telas largas.

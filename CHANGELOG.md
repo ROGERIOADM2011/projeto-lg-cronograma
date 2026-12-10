@@ -6,6 +6,8 @@ Seções: Adicionado, Alterado, Atualizado, Corrigido, Removido, Segurança, Doc
 
 ## [Não lançado]
 
+## [0.3.0] - 2026-12-10
+
 ### Segurança
 
 - Escrita protegida por código de edição da equipe, sem login individual (ADR 0004)
@@ -17,6 +19,14 @@ Seções: Adicionado, Alterado, Atualizado, Corrigido, Removido, Segurança, Doc
 ### Documentação
 
 - Publicado em produção: GitHub Pages com Supabase ao vivo (projeto reaproveitado em us-west-2)
+
+### Adicionado
+
+- Aba Report: e-mail semanal de atrasadas pronto para o Outlook
+  - Objeto de fatos em src/lib/report.ts: atrasadas por data, por empresa, desatualizadas (14 dias), dependências, gargalo e segundo ponto
+  - Movimentação desde a edição anterior reconstruída pela tabela historico, sem snapshots
+  - Cópia formatada (HTML + texto), conferência dos números e verificações internas A1, A4, A7 a A10
+  - Máscara de CPF e troca de travessões em todo texto vindo do cronograma
 
 ## [0.2.0] - 2026-12-09
 

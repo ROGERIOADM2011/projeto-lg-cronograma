@@ -10,6 +10,7 @@ import { Gantt } from './views/Gantt'
 import { Lista } from './views/Lista'
 import { Pulso } from './views/Pulso'
 import { Quadro } from './views/Quadro'
+import { Report } from './views/Report'
 import { Responsaveis } from './views/Responsaveis'
 
 type Tema = 'escuro' | 'branca'
@@ -126,7 +127,7 @@ export default function App() {
         </div>
       </header>
 
-      <div className="filtros" role="search">
+      <div className="filtros" role="search" hidden={rota.vista === 'report'}>
         <label className="filtros__busca">
           <Search size={15} aria-hidden />
           <input ref={busca} value={f.q} onChange={(e) => ir({ filtros: { q: e.target.value } })} placeholder="Filtrar atividades" aria-label="Filtrar atividades" />
@@ -204,6 +205,8 @@ export default function App() {
           <Quadro c={c} lista={lista} abrir={abrir} pedirEdicao={() => setModal('edicao')} />
         ) : rota.vista === 'lista' ? (
           <Lista c={c} lista={lista} abrir={abrir} novaAtividade={() => setModal('nova')} />
+        ) : rota.vista === 'report' ? (
+          <Report c={c} abrir={abrir} />
         ) : (
           <Responsaveis c={c} lista={lista} abrir={abrir} ir={irVista} />
         )}

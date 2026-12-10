@@ -30,11 +30,12 @@ O cronograma vive em duas planilhas Excel divergentes (versão LG com datas ofic
 - Tempo real e presença
 - Leitura sem login, edição por código de equipe
 - Publicação no GitHub Pages
+- Geração do report semanal de atrasadas no padrão do e-mail de status (aba Report), com movimentação calculada pelo histórico
 
 ### Fora do escopo
 
 - Login individual e perfis de acesso
-- Envio automático do e-mail semanal (fica com o agente do prompt mestre)
+- Envio automático do e-mail semanal: o app gera e copia, o envio pelo Outlook segue manual e aprovado por Rogério Rocha
 - Sincronização de volta para o Excel
 
 ## 5. Requisitos funcionais

@@ -4,8 +4,8 @@ Documento vivo de onboarding. Qualquer pessoa ou agente de IA que chegue ao proj
 Ele explica o que é a solução, como foi construída, como está hoje e como evoluiu.
 Regra: toda mudança relevante atualiza este arquivo, o CHANGELOG.md e, se for decisão estrutural, um ADR.
 
-Última atualização: 2026-12-09
-Versão atual: 0.2.0
+Última atualização: 2026-12-10
+Versão atual: 0.3.0
 Tipo de projeto: Aplicação Web (web-app)
 Responsável: ROGERIOADM2011
 
@@ -114,18 +114,24 @@ Em produção (09/12/2026):
 - Supabase: projeto reaproveitado "ROGERIOADM2011's Project" (ref `ahzmgjucbjklrmdzmond`, us-west-2), que estava vazio. O plano gratuito permite só 2 projetos ativos e o outro é o Mapa Estratégico CO 2027.
 - Schema e seed aplicados: 122 atividades e 29 dependências conferidas pela API. Escrita direta como anon negada (42501) e RPC recusando código inválido.
 - Secrets VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY cadastrados; o app abre "Ao vivo".
+- Código de edição definido pelo responsável em 09/12/2026.
+
+Report semanal (10/12/2026):
+- Aba Report gera o e-mail de atrasadas no padrão do email_spec do Prompt Mestre (assunto, resumo, gargalo e segundo ponto, movimentação, tabela única), com cópia formatada para o Outlook.
+- Atrasada por data; desatualizada = atrasada sem alteração nem comentário há 14 dias; movimentação reconstruída pela tabela historico a partir da data da edição anterior (sem snapshots).
+- Validado contra a API (posição 10/12: 1 atrasada, ID 24) e com histórico simulado (concluída, entrou por vencimento, reprogramada, mudança de status, gargalo indireto, segundo ponto em outra cadeia, máscara de CPF).
 
 Pendente com o responsável:
-- Definir o código de edição: `select private.definir_codigo('CODIGO');` no SQL Editor. Até isso, ninguém consegue editar.
 - Validar o ID 105 (aparece como LG, Fabian, na versão Cereal Ouro).
+- Responder as verificações internas do report: A7 (ID 93, 0% em andamento) e A9 (IDs 20, 118 a 121 com prazo antes da predecessora).
 
 ## 9. Próximos passos
 
-1. Definir o código de edição e repassar só para coordenação Cereal Ouro e equipe LG.
-2. Teste de ponta a ponta com dois navegadores (tempo real, presença, histórico).
-3. Divulgar o link para gestão, LG e departamentos; congelar as planilhas.
-4. Se a latência pesar, migrar para um projeto em sa-east-1 (schema e seed já são reaplicáveis).
-5. Resolver avisos de lint de hooks e considerar exportação PDF do Pulso para o reporte semanal.
+1. Teste de ponta a ponta com dois navegadores (tempo real, presença, histórico).
+2. Divulgar o link para gestão, LG e departamentos; congelar as planilhas.
+3. Enviar o primeiro report pela aba Report e ajustar o texto pelo retorno da gestão.
+4. Atualizar o Prompt Mestre do agente para ler do app em vez da planilha.
+5. Se a latência pesar, migrar para um projeto em sa-east-1 (schema e seed já são reaplicáveis).
 
 ## 10. Mapa da documentação
 
@@ -153,3 +159,4 @@ Resumo cronológico das mudanças relevantes. Detalhe completo em CHANGELOG.md, 
 | 2026-12-09 | 0.2.0 | security | Escrita protegida por código de edição da equipe, sem login individual | 0004 |
 | 2026-12-09 | 0.2.0 | arch | Auditoria de toda alteração por trigger no banco | 0005 |
 | 2026-12-09 | 0.2.0 | docs | Publicado em produção: GitHub Pages com Supabase ao vivo (projeto reaproveitado em us-west-2) | - |
+| 2026-12-10 | 0.3.0 | feat | Aba Report: e-mail semanal de atrasadas pronto para o Outlook | - |

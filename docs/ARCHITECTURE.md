@@ -62,6 +62,8 @@ flowchart LR
 | `src/lib/derive.ts` | Estado efetivo (atrasada), grafo de dependências, impacto, bloqueios, gargalos e indicadores de progresso contra tempo. |
 | `src/lib/rota.ts` | Estado de navegação no hash da URL (visão, filtros, id aberto, data simulada). |
 | `src/lib/useCronograma.ts` | Hook central: carrega, assina tempo real, aplica mudanças otimistas, guarda o editor da sessão. |
+| `src/lib/report.ts` | Objeto de fatos do report semanal (atrasadas por data, gargalos, movimentação reconstruída pelo histórico, verificações A1, A4, A7 a A10) e redação do e-mail em texto e HTML para o Outlook. Mascara CPF e troca travessões. |
+| `src/views/Report.tsx` | Aba Report: prévia do e-mail, data da edição anterior, cópia formatada, conferência e verificações internas. |
 | `src/views/*` | Pulso, Linha do tempo (Gantt), Quadro, Lista e Responsáveis. |
 | `src/components/Drawer.tsx` | Detalhe da atividade: edição, dependências, comentários, histórico. |
 | `src/components/Modais.tsx` | Modo edição (nome + código), nova atividade, busca rápida Ctrl+K. |

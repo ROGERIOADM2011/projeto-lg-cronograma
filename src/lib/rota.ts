@@ -9,6 +9,7 @@ export const VISTAS = [
   { id: 'quadro', rotulo: 'Quadro' },
   { id: 'lista', rotulo: 'Lista' },
   { id: 'responsaveis', rotulo: 'Responsáveis' },
+  { id: 'report', rotulo: 'Report' },
 ] as const
 export type Vista = (typeof VISTAS)[number]['id']
 
