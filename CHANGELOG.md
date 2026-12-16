@@ -6,6 +6,18 @@ Seções: Adicionado, Alterado, Atualizado, Corrigido, Removido, Segurança, Doc
 
 ## [Não lançado]
 
+## [0.4.0] - 2026-12-16
+
+### Adicionado
+
+- Report com reagendadas e concluídas da semana e motivo obrigatório para mudar prazo
+  - Assunto com o quadro: atrasadas, reagendadas e concluídas
+  - Reagendadas: prazo original pelo histórico, prazo anterior e novo, adiamentos, vencido ao mudar e motivo
+  - Concluídas na semana com dias além do prazo original; A11 para adiamento sem motivo
+  - Detalhe da atividade só grava novo término com motivo, salvo como comentário
+  - Todo ID citado no texto do e-mail vem com a descrição da atividade
+- Histórico e comentários lidos por paginação completa
+
 ## [0.3.0] - 2026-12-10
 
 ### Segurança

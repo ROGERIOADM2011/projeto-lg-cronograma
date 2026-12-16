@@ -18,8 +18,8 @@ Não há login. Todas as chamadas usam a anon key (pública por desenho). Leitur
 |---------|---------|------------|
 | Atividades | `from('atividades').select('*')` | 122 linhas no seed |
 | Dependências | `from('dependencias').select('*')` | |
-| Comentários | `from('comentarios').select('*')` | |
-| Histórico | `from('historico').select('*').order('criado_em', desc)` | |
+| Comentários | `from('comentarios').select('*').order('criado_em', desc).order('id', desc).range(...)` | Leitura paginada até o fim para o report |
+| Histórico | `from('historico').select('*').order('criado_em', desc).order('id', desc).range(...)` | Leitura paginada até o fim para o report |
 
 ## 4. Escrita (RPC)
 

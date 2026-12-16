@@ -44,20 +44,31 @@ class SupabaseBackend implements Backend {
     this.sb = createClient(url, chave, { auth: { persistSession: false }, realtime: { params: { eventsPerSecond: 20 } } })
   }
 
+  private async lerEventos<T extends Comentario | Historico>(tabela: 'comentarios' | 'historico'): Promise<T[]> {
+    const todos: T[] = []
+    const pagina = 1000
+    for (let inicio = 0; ; inicio += pagina) {
+      const { data, error } = await this.sb.from(tabela).select('*').order('criado_em', { ascending: false }).order('id', { ascending: false }).range(inicio, inicio + pagina - 1)
+      if (error) throw new Error(`Falha ao carregar ${tabela}: ${error.message}`)
+      todos.push(...(data as T[]))
+      if (!data || data.length < pagina) return todos
+    }
+  }
+
   async carregar(): Promise<Snapshot> {
     const [a, d, c, h] = await Promise.all([
       this.sb.from('atividades').select('*').order('ordem'),
       this.sb.from('dependencias').select('*'),
-      this.sb.from('comentarios').select('*').order('criado_em', { ascending: false }).limit(1000),
-      this.sb.from('historico').select('*').order('criado_em', { ascending: false }).limit(1500),
+      this.lerEventos<Comentario>('comentarios'),
+      this.lerEventos<Historico>('historico'),
     ])
-    const erro = a.error ?? d.error ?? c.error ?? h.error
+    const erro = a.error ?? d.error
     if (erro) throw new Error(erro.message)
     return {
       atividades: a.data as Atividade[],
       dependencias: d.data as Dependencia[],
-      comentarios: c.data as Comentario[],
-      historico: h.data as Historico[],
+      comentarios: c,
+      historico: h,
     }
   }
 

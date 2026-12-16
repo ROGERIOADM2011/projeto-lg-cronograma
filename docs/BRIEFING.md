@@ -4,8 +4,8 @@ Documento vivo de onboarding. Qualquer pessoa ou agente de IA que chegue ao proj
 Ele explica o que é a solução, como foi construída, como está hoje e como evoluiu.
 Regra: toda mudança relevante atualiza este arquivo, o CHANGELOG.md e, se for decisão estrutural, um ADR.
 
-Última atualização: 2026-12-10
-Versão atual: 0.3.0
+Última atualização: 2026-12-16
+Versão atual: 0.4.0
 Tipo de projeto: Aplicação Web (web-app)
 Responsável: ROGERIOADM2011
 
@@ -121,6 +121,15 @@ Report semanal (10/12/2026):
 - Atrasada por data; desatualizada = atrasada sem alteração nem comentário há 14 dias; movimentação reconstruída pela tabela historico a partir da data da edição anterior (sem snapshots).
 - Validado contra a API (posição 10/12: 1 atrasada, ID 24) e com histórico simulado (concluída, entrou por vencimento, reprogramada, mudança de status, gargalo indireto, segundo ponto em outra cadeia, máscara de CPF).
 
+Report com reagendadas e concluídas (16/12/2026):
+- Motivo: prazo remarcado saía da lista de atrasadas como se tivesse sido cumprido. O e-mail passou a mostrar o quadro completo da semana.
+- Assunto com o quadro: "N atrasadas, N reagendadas, N concluídas". Corpo com quatro tabelas: Atrasadas (prazo atual e original), Reagendadas na semana (prazo original, anterior e novo, adiamentos na semana e no total, se já estava vencido ao mudar, motivo), Concluídas na semana (prazo original, data de conclusão e dias além do original) e Outros comentários da semana.
+- Prazo original reconstruído pela tabela historico (primeiro valor_anterior de termino), sem mudança de schema. Registros de prazo em sequência (até 5 minutos, mesmo autor) contam como uma mudança.
+- Mudar o prazo no detalhe da atividade exige motivo: a data só é gravada no botão Salvar prazo, e o motivo vira comentário "Prazo alterado de X para Y. Motivo: ...", que o report usa na coluna Motivo. Nova verificação A11: adiamento sem motivo no período.
+- Comentários e histórico são lidos por paginação completa no Supabase, sem o limite anterior de 1000 e 1500 registros.
+- No texto do e-mail, todo ID citado vem com a descrição completa da atividade ("ID 93, Enviar planilha preenchida..."), inclusive no gargalo, nas desatualizadas e na movimentação.
+- Validado com dados reais (posição 16/12, edição anterior 09/12): 0 atrasadas, 6 reagendadas (IDs 20, 22, 24, 39, 41 e 43, todos já vencidos ao mudar), 0 concluídas, ID 93 antecipado. Fluxo de motivo obrigatório testado no modo demonstração.
+
 Pendente com o responsável:
 - Validar o ID 105 (aparece como LG, Fabian, na versão Cereal Ouro).
 - Responder as verificações internas do report: A7 (ID 93, 0% em andamento) e A9 (IDs 20, 118 a 121 com prazo antes da predecessora).
@@ -129,7 +138,7 @@ Pendente com o responsável:
 
 1. Teste de ponta a ponta com dois navegadores (tempo real, presença, histórico).
 2. Divulgar o link para gestão, LG e departamentos; congelar as planilhas.
-3. Enviar o primeiro report pela aba Report e ajustar o texto pelo retorno da gestão.
+3. Enviar o report pela aba Report (assunto já traz atrasadas, reagendadas e concluídas) e ajustar o texto pelo retorno da gestão.
 4. Atualizar o Prompt Mestre do agente para ler do app em vez da planilha.
 5. Se a latência pesar, migrar para um projeto em sa-east-1 (schema e seed já são reaplicáveis).
 
@@ -160,3 +169,4 @@ Resumo cronológico das mudanças relevantes. Detalhe completo em CHANGELOG.md, 
 | 2026-12-09 | 0.2.0 | arch | Auditoria de toda alteração por trigger no banco | 0005 |
 | 2026-12-09 | 0.2.0 | docs | Publicado em produção: GitHub Pages com Supabase ao vivo (projeto reaproveitado em us-west-2) | - |
 | 2026-12-10 | 0.3.0 | feat | Aba Report: e-mail semanal de atrasadas pronto para o Outlook | - |
+| 2026-12-16 | 0.4.0 | feat | Report com reagendadas e concluídas da semana e motivo obrigatório para mudar prazo | - |

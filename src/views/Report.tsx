@@ -1,9 +1,9 @@
-/** Report semanal: gera o e-mail de atrasadas no padrão do Prompt Mestre, pronto para colar no Outlook. */
+/** Report semanal: atrasadas, reagendadas e concluídas da semana, no padrão do Prompt Mestre, pronto para colar no Outlook. */
 import { CalendarRange, ClipboardCheck, Copy, FileText, ShieldCheck, TriangleAlert } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { Cronograma } from '../lib/useCronograma'
 import { fmtData, somaDias } from '../lib/derive'
-import { COLUNAS, DIAS_DESATUALIZADA, calcularFatos, celulas, htmlEmail, listaIds, redigir, textoEmail } from '../lib/report'
+import { DIAS_DESATUALIZADA, calcularFatos, htmlEmail, listaIds, redigir, secoes, textoEmail } from '../lib/report'
 
 interface Props {
   c: Cronograma
@@ -40,6 +40,7 @@ export function Report({ c, abrir }: Props) {
     [dados, posicao, anterior],
   )
   const email = useMemo(() => redigir(fatos), [fatos])
+  const tabelas = useMemo(() => secoes(fatos), [fatos])
 
   const mudarAnterior = (v: string) => {
     if (!v || v >= posicao) return
@@ -62,7 +63,8 @@ export function Report({ c, abrir }: Props) {
   const conferencias = [
     { ok: soma === fatos.total, texto: `Soma por empresa (${fatos.cereal} + ${fatos.lg}) igual ao total (${fatos.total})` },
     { ok: fatos.linhas.length === fatos.total, texto: `Tabela com uma linha por atrasada (${fatos.linhas.length})` },
-    { ok: email.palavras <= LIMITE_PALAVRAS, texto: `${email.palavras} palavras fora da tabela (meta até ${LIMITE_PALAVRAS})` },
+    { ok: email.palavras <= LIMITE_PALAVRAS, texto: `${email.palavras} palavras fora das tabelas (meta até ${LIMITE_PALAVRAS})` },
+    { ok: fatos.reagendadas.every((r) => r.motivo), texto: `Motivo registrado em todas as reagendadas (${fatos.reagendadas.filter((r) => r.motivo).length} de ${fatos.reagendadas.length})` },
     { ok: !/[—–]/.test(textoEmail(email, fatos)), texto: 'Sem travessões no texto' },
   ]
 
@@ -77,38 +79,45 @@ export function Report({ c, abrir }: Props) {
           {email.paragrafos.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
-          {fatos.linhas.length > 0 && (
-            <div className="report__tabela">
-              <table>
-                <thead>
-                  <tr>
-                    {COLUNAS.map((col) => (
-                      <th key={col} scope="col">
-                        {col}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {fatos.linhas.map((l) => (
-                    <tr key={l.a.id} className={l.desatualizada ? 'is-desatualizada' : undefined}>
-                      {celulas(l).map((cel, i) => (
-                        <td key={i} className={i === 0 || i === 3 || i === 4 ? 'mono' : undefined}>
-                          {i === 0 ? (
-                            <button type="button" className="link" onClick={() => abrir(l.a.id)} title="Abrir atividade">
-                              {cel}
-                            </button>
-                          ) : (
-                            cel
-                          )}
-                        </td>
+          {tabelas.map((s) => (
+            <div key={s.chave}>
+              <h3>{s.titulo}</h3>
+              {s.linhas.length ? (
+                <div className={`report__tabela report__tabela--${s.chave}`}>
+                  <table>
+                    <thead>
+                      <tr>
+                        {s.colunas.map((col) => (
+                          <th key={col} scope="col">
+                            {col}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.linhas.map((l, i) => (
+                        <tr key={`${l.id}-${i}`} className={l.alerta ? 'is-desatualizada' : undefined}>
+                          {l.celulas.map((cel, j) => (
+                            <td key={j}>
+                              {j === 0 ? (
+                                <button type="button" className="link mono" onClick={() => abrir(l.id)} title="Abrir atividade">
+                                  {cel}
+                                </button>
+                              ) : (
+                                cel
+                              )}
+                            </td>
+                          ))}
+                        </tr>
                       ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="nota">{s.vazio}</p>
+              )}
             </div>
-          )}
+          ))}
           <p>{email.fechamento}</p>
           <p>Att.</p>
         </div>
@@ -139,7 +148,7 @@ export function Report({ c, abrir }: Props) {
               Copiar assunto
             </button>
           </div>
-          <p className="nota">O e-mail vai formatado, com a tabela pronta. A assinatura fica com o Outlook.</p>
+          <p className="nota">O e-mail vai formatado, com as tabelas prontas. A assinatura fica com o Outlook.</p>
         </section>
 
         <section className="painel report__nums">
@@ -148,12 +157,12 @@ export function Report({ c, abrir }: Props) {
             <span>atrasadas</span>
           </div>
           <div>
-            <b className="mono">{fatos.cereal}</b>
-            <span>Cereal Ouro</span>
+            <b className="mono">{fatos.reagendadas.length}</b>
+            <span>reagendadas na semana</span>
           </div>
           <div>
-            <b className="mono">{fatos.lg}</b>
-            <span>LG</span>
+            <b className="mono">{fatos.concluidasSemana.length}</b>
+            <span>concluídas na semana</span>
           </div>
           <div>
             <b className="mono">{fatos.desatualizadas.length}</b>

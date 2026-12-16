@@ -5,6 +5,7 @@ import type { Cronograma } from '../lib/useCronograma'
 import type { Organizacao } from '../lib/types'
 import { STATUS } from '../lib/types'
 import { ROTULO_ESTADO, alcance, aberta, diasAtraso, fmtCurta, fmtData, fmtRelativo, prazoHumano } from '../lib/derive'
+import { PREFIXO_MOTIVO } from '../lib/report'
 import { Avatar, EstadoPill, IdChip } from './ui'
 
 interface Props {
@@ -114,12 +115,16 @@ export function Drawer({ c, id, fechar, abrir, pedirEdicao, link }: Props) {
   const [comentario, setComentario] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [copiado, setCopiado] = useState(false)
+  const [prazoRasc, setPrazoRasc] = useState<string | null>(null)
+  const [motivo, setMotivo] = useState('')
   const painel = useRef<HTMLElement>(null)
 
   useEffect(() => {
     painel.current?.focus()
     setPctRasc(null)
     setNovaDep('')
+    setPrazoRasc(null)
+    setMotivo('')
   }, [id])
 
   if (!a)
@@ -157,6 +162,20 @@ export function Drawer({ c, id, fechar, abrir, pedirEdicao, link }: Props) {
     const n = Number(novaDep.replace('#', ''))
     if (!n || !d.porId.has(n)) return c.avisar('erro', `Não existe atividade #${novaDep}.`)
     if (await c.acoes.dependencias(a.id, [...pre, n])) setNovaDep('')
+  }
+
+  /** Prazo só muda com motivo: grava a data e registra o motivo como comentário, que o report lê. */
+  const reagendar = async () => {
+    if (prazoRasc === null || motivo.trim().length < 5) return
+    setEnviando(true)
+    const de = a.termino
+    const para = prazoRasc || null
+    if (await c.acoes.atualizar(a.id, { termino: para })) {
+      await c.acoes.comentar(a.id, `${PREFIXO_MOTIVO} ${fmtData(de)} para ${fmtData(para)}. Motivo: ${motivo.trim()}`)
+      setPrazoRasc(null)
+      setMotivo('')
+    }
+    setEnviando(false)
   }
 
   const enviar = async () => {
@@ -239,11 +258,36 @@ export function Drawer({ c, id, fechar, abrir, pedirEdicao, link }: Props) {
             <input
               type="date"
               className={`campo mono${e === 'atrasada' ? ' campo--alerta' : ''}`}
-              value={a.termino ?? ''}
+              value={prazoRasc ?? a.termino ?? ''}
               readOnly={!ed}
-              onChange={(ev) => salvar({ termino: ev.target.value || null })}
+              onChange={(ev) => (ed ? setPrazoRasc(ev.target.value) : pedirEdicao())}
             />
           </label>
+
+          {prazoRasc !== null && prazoRasc !== (a.termino ?? '') && (
+            <div className="dw-campo dw-campo--cheio dw-reagenda" role="group" aria-label="Confirmar mudança de prazo">
+              <span className="rotulo">
+                Prazo {fmtData(a.termino)} para {fmtData(prazoRasc || null)}. Motivo obrigatório, vai para os comentários e para o report semanal.
+              </span>
+              <textarea
+                className="campo"
+                rows={2}
+                maxLength={1500}
+                placeholder="Por que o prazo mudou?"
+                value={motivo}
+                onChange={(ev) => setMotivo(ev.target.value)}
+                autoFocus
+              />
+              <div className="dw-reagenda__botoes">
+                <button type="button" className="btn btn--sm" disabled={motivo.trim().length < 5 || enviando} onClick={() => void reagendar()}>
+                  Salvar prazo
+                </button>
+                <button type="button" className="btn btn--sm btn--ghost" onClick={() => (setPrazoRasc(null), setMotivo(''))}>
+                  Cancelar
+                </button>
+              </div>
+            </div>
+          )}
 
           <div className="dw-campo dw-campo--cheio">
             <span className="rotulo">

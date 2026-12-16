@@ -31,6 +31,8 @@ O cronograma vive em duas planilhas Excel divergentes (versão LG com datas ofic
 - Leitura sem login, edição por código de equipe
 - Publicação no GitHub Pages
 - Geração do report semanal de atrasadas no padrão do e-mail de status (aba Report), com movimentação calculada pelo histórico
+- Report com reagendadas e concluídas da semana: prazo original, prazo novo, quantas vezes mudou, se já estava vencido ao mudar e motivo; assunto com o quadro de atrasadas, reagendadas e concluídas
+- Motivo obrigatório para mudar o prazo de uma atividade
 
 ### Fora do escopo
 
@@ -73,6 +75,8 @@ O cronograma vive em duas planilhas Excel divergentes (versão LG com datas ofic
 - **Dependências.** Dado a atividade 93, quando abro a Linha do tempo com "Todas as ligações" ou passo o mouse nela, então predecessoras e sucessoras ficam destacadas e as setas aparecem.
 - **Sem código, sem escrita.** Dado alguém sem o código, quando tenta editar, então o banco recusa e nada muda.
 - **Link compartilhável.** Dado filtros aplicados e uma atividade aberta, quando copio a URL e abro em outro navegador, então vejo a mesma visão filtrada e o mesmo detalhe.
+- **Prazo reagendado visível.** Dada uma atividade com prazo vencido que recebe uma data futura, quando gero o report, então ela sai da tabela de atrasadas, entra em Reagendadas na semana com prazo original, novo prazo, adiamentos, "Vencido ao mudar: Sim" e motivo, e conta no assunto como reagendada.
+- **Motivo obrigatório.** Dado o modo edição, quando mudo o término de uma atividade, então nada é gravado até eu informar o motivo e clicar em Salvar prazo; o motivo vira comentário da atividade.
 
 ## 9. Métricas de sucesso
 

@@ -3178,6 +3178,13 @@ button.barra:hover {
   max-width: 78ch;
 }
 
+.report__corpo h3 {
+  margin: 20px 0 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--text);
+}
+
 .report__tabela {
   overflow-x: auto;
   margin: 8px 0 18px;
@@ -3222,7 +3229,28 @@ button.barra:hover {
   min-width: 220px;
 }
 
-.report__tabela td:nth-child(5) {
+/* confirmação de mudança de prazo no detalhe: motivo obrigatório */
+.dw-reagenda {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--st-atrasada);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--st-atrasada) 8%, transparent);
+}
+
+.dw-reagenda textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.dw-reagenda__botoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.report__tabela--atrasadas td:nth-child(5) {
   color: var(--st-atrasada);
   font-weight: 600;
   text-align: right;
